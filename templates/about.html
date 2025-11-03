@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Favour Peter Ihotu</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #0a0a0a;
+        color: #ffffff;
+        line-height: 1.6;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1.5rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #c4f82a;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 3rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #c4f82a;
+      }
+
+      /* Hero */
+      .about-hero {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        padding: 8rem 3rem 4rem;
+      }
+
+      .about-hero-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .about-hero h1 {
+        font-size: 5rem;
+        font-weight: 800;
+        letter-spacing: -2px;
+        margin-bottom: 2rem;
+      }
+
+      .about-hero .subtitle {
+        font-size: 1.5rem;
+        color: #888;
+        max-width: 800px;
+      }
+
+      /* Content */
+      .about-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 3rem;
+      }
+
+      .bio-section {
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 4rem;
+        margin-bottom: 5rem;
+        align-items: start;
+      }
+
+      .bio-image {
+        width: 100%;
+        height: 500px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 6rem;
+        font-weight: 800;
+        color: #c4f82a;
+        position: sticky;
+        top: 120px;
+      }
+
+      .bio-text {
+        padding-top: 2rem;
+      }
+
+      .bio-text p {
+        font-size: 1.2rem;
+        line-height: 1.9;
+        color: #aaa;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-download {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #c4f82a;
+        color: #0a0a0a;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 1rem;
+        transition: all 0.3s;
+      }
+
+      .btn-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(196, 248, 42, 0.3);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .social-links a {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        text-decoration: none;
+        transition: all 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .social-links a:hover {
+        background: #c4f82a;
+        color: #0a0a0a;
+        border-color: #c4f82a;
+        transform: translateY(-3px);
+      }
+
+      .section-header {
+        margin-bottom: 3rem;
+      }
+
+      .section-label {
+        color: #c4f82a;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      .section-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+
+      /* Education */
+      .education-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .education-card {
+        padding: 2.5rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        transition: all 0.3s;
+      }
+
+      .education-card:hover {
+        background: rgba(196, 248, 42, 0.05);
+        border-color: #c4f82a;
+        transform: translateY(-5px);
+      }
+
+      .education-card .icon {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .education-card h3 {
+        color: #c4f82a;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .education-card .degree {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .education-card .institution {
+        color: #888;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Certifications */
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .cert-card {
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        transition: all 0.3s;
+      }
+
+      .cert-card:hover {
+        background: rgba(196, 248, 42, 0.05);
+        border-color: #c4f82a;
+      }
+
+      .cert-card h4 {
+        color: #c4f82a;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .cert-card .org {
+        color: #888;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .cert-card .cert-date {
+        color: #666;
+        font-size: 0.85rem;
+      }
+
+      /* Skills */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .skill-card {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        transition: all 0.3s;
+      }
+
+      .skill-card:hover {
+        background: rgba(196, 248, 42, 0.05);
+        border-color: #c4f82a;
+        transform: translateX(5px);
+      }
+
+      .skill-card span {
+        display: block;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 3rem;
+        text-align: center;
+        color: #666;
+        margin-top: 5rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .bio-section {
+          grid-template-columns: 1fr;
+        }
+
+        .bio-image {
+          position: static;
+          height: 400px;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-container {
+          padding: 1.5rem 1.5rem;
+        }
+
+        .nav-links {
+          gap: 1.5rem;
+        }
+
+        .about-hero {
+          padding: 6rem 1.5rem 3rem;
+        }
+
+        .about-hero h1 {
+          font-size: 3rem;
+        }
+
+        .about-content {
+          padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cert-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <div class="logo">FAVOUR PETER IHOTU</div>
+        <ul class="nav-links">
+          <li><a href="/">Work</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="#">Resaerch</a></li>
+          <li><a href="#">Download CV</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <div class="about-hero-content">
+        <h1>ABOUT ME</h1>
+        <p class="subtitle">I am a Project Manager and Product Manager with a Master's degree in Biotechnology (Distinction). I combine scientific expertise with strategic project management.</p>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <div class="about-content">
+      <div class="bio-section">
+        <div class="bio-image">FPI</div>
+        <div class="bio-text">
+          <p>I am a First-class B.Sc. Microbiology graduate from Anchor University, Lagos, Nigeria. I transitioned into Product Management in 2023 and I have gained work experience through jobs, internships, and volunteering.</p>
+          <p>I was also privileged to learn administrative, customer relationship and IT skills during my one-year mandatory service in my Country Nigeria. I recently completed my Master's degree with Distinction in Biotechnology from Bell University of Technology.</p>
+          <p>I am creative, dedicated, pay attention to detail, hardworking, smart, dependable, self-motivated, teachable, and a team player. I believe I have the skills and experience to work and add value to your organization.</p>
+          <a href="#" class="btn-download">DOWNLOAD RESUME →</a>
+          <div class="social-links">
+            <a href="#">in</a>
+            <a href="mailto:favourpeter99@gmail.com">✉</a>
+            <a href="tel:+2349031590927">☎</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-label">EDUCATION</div>
+        <h2 class="section-title">Academic Background</h2>
+      </div>
+
+      <div class="education-grid">
+        <div class="education-card">
+          <div class="icon">🎓</div>
+          <h3>Master's Degree</h3>
+          <p class="degree">M.Sc. Biotechnology (Distinction)</p>
+          <p class="institution">Bell University of Technology</p>
+          <p style="color: #666; margin-top: 0.5rem">2024</p>
+        </div>
+
+        <div class="education-card">
+          <div class="icon">🎓</div>
+          <h3>Bachelor's Degree</h3>
+          <p class="degree">B.Sc. Microbiology (First Class)</p>
+          <p class="institution">Anchor University, Lagos</p>
+          <p style="color: #666; margin-top: 0.5rem">GPA: 3.64/4.00</p>
+          <p style="color: #666">February 2017 - November 2020</p>
+        </div>
+
+        <div class="education-card">
+          <div class="icon">🎓</div>
+          <h3>National Service</h3>
+          <p class="degree">NYSC Certificate</p>
+          <p class="institution">Ajayi Crowther University</p>
+          <p style="color: #666; margin-top: 0.5rem">Administrative Assistant - Estate Management</p>
+          <p style="color: #666">2021 - 2022</p>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top: 6rem">
+        <div class="section-label">CERTIFICATIONS</div>
+        <h2 class="section-title">Professional Credentials</h2>
+      </div>
+
+      <div class="cert-grid">
+        <div class="cert-card">
+          <h4>Associate Professional in Project Management (APPM)</h4>
+          <p class="org">Resources Management Certification Institute (RMCI)</p>
+          <p class="cert-date">Certificate #802-790-584</p>
+        </div>
+
+        <div class="cert-card">
+          <h4>Google Project Management Certificate</h4>
+          <p class="org">Google</p>
+          <p class="cert-date">June 2023</p>
+        </div>
+
+        <div class="cert-card">
+          <h4>Product Management Certification</h4>
+          <p class="org">Tech4dev</p>
+          <p class="cert-date">January 2024</p>
+        </div>
+
+        <div class="cert-card">
+          <h4>Health and Safety Environmental Management (HSE)</h4>
+          <p class="org">Professional Certification</p>
+          <p class="cert-date">March 2022</p>
+        </div>
+
+        <div class="cert-card">
+          <h4>National Youth Service Corps (NYSC)</h4>
+          <p class="org">Federal Government of Nigeria</p>
+          <p class="cert-date">February 2022</p>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top: 6rem">
+        <div class="section-label">INTERESTS</div>
+        <h2 class="section-title">What I Love</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card"><span>📚 Reading</span></div>
+        <div class="skill-card"><span>✍️ Content Creation</span></div>
+        <div class="skill-card"><span>🔬 Research</span></div>
+        <div class="skill-card"><span>🍳 Cooking</span></div>
+        <div class="skill-card"><span>🤝 Meeting New People</span></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2024 Favour Peter Ihotu. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
